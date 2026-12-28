@@ -5,14 +5,14 @@
 > **在 Roadmap 中未提及的功能特性, 我们可以在 [issues](https://github.com/kubean-io/kubean/issues) 中讨论.**
 
 ## Q3 2022
-- [x] 设计 Kubean 项目架构流程 [architecture.md](https://github.com/kubean-io/kubean/blob/main/docs/en/architecture.md)
+- [x] 设计 Kubean 项目架构流程 [architecture.md](https://github.com/kubean-io/kubean/blob/main/docs/zh/concepts/architecture.md)
 - [x] 验证 Kubean 的集群生命周期管理操作
 - [x] 添加系统包构建 CI https://github.com/kubean-io/kubean/pull/62
 - [x] 提供 Kubean API https://github.com/kubean-io/kubean/pull/128
 
 
 ## Q4 2022
-- [x] E2E tests [kubean test case](https://github.com/kubean-io/kubean/blob/main/docs/test/kubean_testcase.md)
+- [x] E2E tests [kubean test case](https://github.com/kubean-io/kubean/blob/main/docs/overrides/test/kubean_testcase.md)
 - [x] k8s 镜像及二进制包支持 arm 架构 https://github.com/kubean-io/kubean/pull/200
 - [x] 支持升级包构建 https://github.com/kubean-io/kubean/pull/289
 - [x] 离线场景 RHEL8.4 部署适配 https://github.com/kubean-io/kubean/pull/325

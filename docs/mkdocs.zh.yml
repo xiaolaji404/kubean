@@ -46,6 +46,7 @@ nav:
 - 简介: index.md
 - 快速入门:
   - usage/python_compatibility.md
+  - usage/support_k8s_version.md
   - usage/helm_install_kubean.md
   - usage/all_in_one_install.md
   - usage/mirror_install.md

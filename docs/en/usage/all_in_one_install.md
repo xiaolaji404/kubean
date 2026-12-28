@@ -36,86 +36,86 @@ For example, the following shows an example of AllInOne.yml:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-name: mini-hosts-conf
-namespace: kubean-system
+  name: mini-hosts-conf
+  namespace: kubean-system
 data:
-hosts.yml: |
-  all:
-    hosts:
-      node1:
-        ip: 10.6.175.10 # Your node IP
-        access_ip: 10.6.175.10 # Your node IP
-        ansible_host: 10.6.175.10 # Your node IP
-        ansible_connection: ssh
-        ansible_user: root # The username for logging into the node
-        ansible_password: password01 # The password for logging into the node
-    children:
-      kube_control_plane:
-        hosts:
-          node1:
-      kube_node:
-        hosts:
-          node1:
-      etcd:
-        hosts:
-          node1:
-      k8s_cluster:
-        children:
-          kube_control_plane:
-          kube_node:
-      calico_rr:
-        hosts: {}
+  hosts.yml: |
+    all:
+      hosts:
+        node1:
+          ip: <IP1>
+          access_ip: <IP1>
+          ansible_host: <IP1>
+          ansible_connection: ssh
+          ansible_user: <USERNAME>
+          ansible_password: <PASSWORD>
+      children:
+        kube_control_plane:
+          hosts:
+            node1:
+        kube_node:
+          hosts:
+            node1:
+        etcd:
+          hosts:
+            node1:
+        k8s_cluster:
+          children:
+            kube_control_plane:
+            kube_node:
+        calico_rr:
+          hosts: {}
 
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-name: mini-vars-conf
-namespace: kubean-system
+  name: mini-vars-conf
+  namespace: kubean-system
 data:
-group_vars.yml: |
-  container_manager: containerd
-  kube_network_plugin: calico
-  etcd_deployment_type: kubeadm
+  group_vars.yml: |
+    container_manager: containerd
+    kube_network_plugin: calico
+    etcd_deployment_type: kubeadm
 
 ---
 apiVersion: kubean.io/v1alpha1
 kind: Cluster
 metadata:
-name: cluster-mini
-labels:
-  clusterName: cluster-mini
+  name: cluster-mini
+  labels:
+    clusterName: cluster-mini
 spec:
-hostsConfRef:
-  namespace: kubean-system
-  name: mini-hosts-conf
-varsConfRef:
-  namespace: kubean-system
-  name:  mini-vars-conf
+  hostsConfRef:
+    namespace: kubean-system
+    name: mini-hosts-conf
+  varsConfRef:
+    namespace: kubean-system
+    name:  mini-vars-conf
 
 ---
 apiVersion: kubean.io/v1alpha1
 kind: ClusterOperation
 metadata:
-name: cluster-mini-install-ops
+  name: cluster-mini-install-ops
 spec:
-cluster: cluster-mini
-image: ghcr.m.daocloud.io/kubean-io/spray-job:v0.26.4 # kubean image version
-actionType: playbook
-action: cluster.yml
-preHook:
-  - actionType: playbook
-    action: disable-firewalld.yml
-postHook:
-  - actionType: playbook
-    action: cluster-info.yml
+  cluster: cluster-mini
+  image: ghcr.m.daocloud.io/kubean-io/spray-job:<TAG> # Replace <TAG> with the specified version
+  actionType: playbook
+  action: cluster.yml
+  preHook:
+    - actionType: playbook
+      action: disable-firewalld.yml
+  postHook:
+    - actionType: playbook
+      action: cluster-info.yml
 ```
 </details>
 
-Execute the following command to edit the AllInOne.yml configuration template:
+From the kubean repository root, run the following command to edit the AllInOne.yml configuration template:
 
 ```bash
-vi kubean/examples/install/1.minimal/AllInOne.yml
+vi examples/install/1.minimal/AllInOne.yml
 ```
 
 ### 2. Apply the AllInOne.yml configuration

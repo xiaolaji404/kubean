@@ -161,6 +161,25 @@ sslverify=0
 
 * It's required to replace `${minio_address}` with the minio API Server address
 
+For an imported RHEL ISO, configure both BaseOS and AppStream:
+
+```config
+[kubean-iso-online-BaseOS]
+name=Kubean ISO Repo Online BaseOS
+baseurl=${minio_address}/kubean/redhat-iso/$releasever/os/$basearch/BaseOS
+enabled=1
+gpgcheck=0
+sslverify=0
+
+
+[kubean-iso-online-AppStream]
+name=Kubean ISO Repo Online AppStream
+baseurl=${minio_address}/kubean/redhat-iso/$releasever/os/$basearch/AppStream
+enabled=1
+gpgcheck=0
+sslverify=0
+```
+
 For a SLES 15 SP7 Full ISO the source path is `sles-iso`, and the repo file belongs in
 `/etc/zypp/repos.d/`. Full SLE media keep each module in its own repository directory, so
 every module needs its own entry. The import copies `Product-SLES`, `Module-Basesystem`,
@@ -185,6 +204,25 @@ gpgcheck=0
 * On SLES 15 SP7 `$releasever` resolves to `15.7`, read from `/etc/products.d/baseproduct`.
 * `python311` from `Module-Python3` is optional: the default `spray-job` image brings its own Python.
   See [Python versions and image selection](./python_compatibility.md).
+
+##### Import to a local directory
+
+To copy ISO repositories to a local directory, run artifacts/import_iso.sh:
+
+```bash
+./import_iso.sh ${your_local_path} Centos-XXXX.ISO
+```
+
+Configure the repository as in the MinIO example, replacing `${your_local_path}` with an absolute path accessible to the node.
+
+```config
+[kubean-iso-online]
+name=Kubean ISO Repo Online
+baseurl=file://${your_local_path}/centos-iso/$releasever/os/$basearch
+enabled=1
+gpgcheck=0
+sslverify=0
+```
 
 ### Create extras software sources
 
@@ -220,7 +258,7 @@ sslverify=0
 
 ### Create source profiles with ClusterOperation and playbook
 
-> Only Centos yum repo additions are currently supported
+> The following example configures a CentOS yum repository.
 
 As the process of creating a source involves all the nodes in the cluster, manual scripting is relatively tedious, so a playbook solution is provided here:
 
@@ -250,6 +288,37 @@ spec:
     - actionType: playbook
       action: enable-repo.yml  # After deploying the cluster, restore the yum repo configuration for each node.
                                # (Note: This step can be added as appropriate.)
+      extraArgs: |
+        -e undo=true
+```
+
+Example for Ubuntu 20.04 (apt):
+
+```yaml
+apiVersion: kubean.io/v1alpha1
+kind: ClusterOperation
+metadata:
+  name: cluster-ops-01
+spec:
+  cluster: sample
+  image: ghcr.io/kubean-io/spray-job:latest
+  actionType: playbook
+  action: cluster.yml
+  preHook:
+    - actionType: playbook
+      action: ping.yml
+    - actionType: playbook
+      action: enable-repo.yml  # Configure repositories on each node before deployment
+                               # ubuntu contains OS packages; ubuntu-iso contains ISO packages
+      extraArgs: |
+        -e "{repo_list: ['deb [trusted=yes] http://MINIO_ADDR:9000/kubean/ubuntu/amd64 focal/', 'deb [trusted=yes] http://MINIO_ADDR:9000/kubean/ubuntu-iso focal main restricted']}"
+    - actionType: playbook
+      action: disable-firewalld.yml
+  postHook:
+    - actionType: playbook
+      action: cluster-info.yml
+    - actionType: playbook
+      action: enable-repo.yml  # Optionally restore apt repositories after deployment
       extraArgs: |
         -e undo=true
 ```

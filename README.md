@@ -110,7 +110,7 @@ We created a [scenario](https://killercoda.com/kubean) on [killercoda](https://k
 | v0.23.9 | v1.30 ~ v1.32 | v1.31.6 | a4843ea |
 | v0.22.5 | v1.29 ~ v1.31 | v1.30.5 | d173f1d |
 
-To check the list of Kubernetes versions supported by Kubean, refer to the [Kubernetes versions list](./docs/zh/usage/support_k8s_version.md).
+To check the list of Kubernetes versions supported by Kubean, refer to the [Kubernetes versions list](./docs/en/usage/support_k8s_version.md).
 
 ## :book: Roadmap
 

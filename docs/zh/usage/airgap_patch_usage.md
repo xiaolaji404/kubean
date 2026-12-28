@@ -32,7 +32,6 @@
     docker run \
         -v $(pwd)/data:/data \
         -v $(pwd)/manifest.yml:/manifest.yml \
-        -e ZONE=CN \
         ghcr.io/kubean-io/airgap-patch:v0.11.1
     ```
 
@@ -42,6 +41,8 @@
     |      | :material-checkbox-blank-circle-outline: `CN`: 采用国内 DaoCloud 加速器地址下载离线资源 |
     | MODE | :material-checkbox-marked-circle: `INCR`: 仅构建配置中指定组件的离线资源（即：增量包）|
     |      | :material-checkbox-blank-circle-outline:  `FULL`: 将构建配置中指定的组件以及集群部署必要其他组件的离线资源（即：全量包）|
+
+    如需使用国内 DaoCloud 镜像，可在命令中加入 `-e ZONE=CN`。
 
 ## 使用增量离线包
 

@@ -111,8 +111,8 @@ ISO 镜像源。
 
 !!! note
 
-    我们需要提前下载主机对应的 ISO 系统发行版镜像, 当前支持 Centos、Redhat、Ubuntu 发行版的 ISO 镜像源创建；
-    需要在每个创建kubernetes的集群上都执行本操作。
+    我们需要提前下载主机对应的 ISO 系统发行版镜像, 脚本支持为 CentOS、RHEL、Debian 和 Ubuntu 创建 ISO 软件源；
+    需要在每个需要使用该软件源的节点上执行本操作。
 
 这里可以使用脚本 `artifacts/gen_repo_conf.sh`, 执行如下命令即可挂载 ISO 镜像文件, 并创建 Repo 配置文件:
 
@@ -139,7 +139,7 @@ sslverify=0
 
 #### 建立在线 ISO 镜像源
 
-##### 导入至 MinIO
+##### 导入至 MinIO { #import-to-minio }
 
 将 ISO 中的镜像源导入到 minio server中，需要使用到脚本 `artifacts/import_iso.sh`，执行如下面命令即可将 ISO 镜像中软件源导入到
 minio server 中：
@@ -214,15 +214,15 @@ gpgcheck=0
 将 ISO 中的镜像源导入到本地目录中，需要使用到脚本 `artifacts/import_iso.sh` ，执行如下面命令即可将 ISO 镜像中软件源导入到指定的本地目录中
 
 ```bash
-./import_iso.sh ${you_local_path} Centos-XXXX.ISO
+./import_iso.sh ${your_local_path} Centos-XXXX.ISO
 ```
 
-repo 配置方式类似[导入至 MinIO](#minio)
+repo 配置方式类似[导入至 MinIO](#import-to-minio)。请将 `${your_local_path}` 替换为节点可访问的绝对路径。
 
 ```config
 [kubean-iso-online]
 name=Kubean ISO Repo Online
-baseurl=${your_local_path}/centos-iso/$releasever/os/$basearch
+baseurl=file://${your_local_path}/centos-iso/$releasever/os/$basearch
 enabled=1
 gpgcheck=0
 sslverify=0
@@ -230,7 +230,7 @@ sslverify=0
 
 ### 建立 extras 软件源
 
->  当前支持 Red Hat Linux 系列
+> 本节以 CentOS 的 extras 软件源为例；其他发行版需按实际仓库路径调整。
 
 在安装 K8S 集群时, 还会依赖一些 extras 软件, 比如 `container-selinux`, 这些软件往往在 ISO 镜像源中并不提供. 对此 OS
 packages 离线包已对其进行了补充, 其在导入 minio 之后,

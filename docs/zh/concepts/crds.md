@@ -1,5 +1,7 @@
 # CRD 概述
 
+CustomResourceDefinition（CRD）是 Kubernetes 用于创建自定义资源、扩展 API 的内建资源。Kubean 提供 Cluster、ClusterOperation、Manifest 和 LocalArtifactSet 四种资源。
+
 ## Cluster
 
 Kubean 允许通过 custom resource definitions (CRDs) 来声明（唯一标识）一个 Kubernetes 集群。所有对集群的操作都基于此 CRD 里声明的内容。
@@ -28,7 +30,7 @@ spec:
 
 #### 属性关联
 
-- `hostConfRef`：hostConfRef 是一个 ConfigMap 资源，它的内容应满足 ansible inventory 的格式，包含集群节点信息、类型分组信息。内容可参考 [demo](https://github.com/kubean-io/kubean/blob/main/examples/install/2.mirror/HostsConfCM.yml)。
+- `hostsConfRef`：hostsConfRef 是一个 ConfigMap 资源，它的内容应满足 ansible inventory 的格式，包含集群节点信息、类型分组信息。内容可参考 [demo](https://github.com/kubean-io/kubean/blob/main/examples/install/2.mirror/HostsConfCM.yml)。
   - `name`：表示其引用的 ConfigMap 的名称
   - `namespace`：表示其引用的 ConfigMap 所在的命名空间
   
@@ -179,7 +181,7 @@ spec:
 - `kubeanVersion`：Kubean 版本号
 - `kubesprayVersion`：当前 Kubean 依赖的 Kubespray 版本号
 
-## LocalArtifact
+## LocalArtifactSet
 
 Kubean 允许通过 custom resource definitions (CRDs) 来记录离线包支持的组件及版本信息；使用者不用手动编写此资源，由 Kubean 自行维护。
 

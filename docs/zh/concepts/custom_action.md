@@ -2,7 +2,7 @@
 
 ## 动机
 
-对于使用者来讲，Kubean 和 Kubesprary 的产物都是 OCI 镜像、Helm Chart 及 K8s manifest。
+对于使用者来讲，Kubean 和 Kubespray 的产物都是 OCI 镜像、Helm Chart 及 K8s manifest。
 在已拿到这些产物的情况下要自定义一些操作，也能做到，但是会比较复杂，需要手动修改不少的配置。希望能够简化这一过程。
 
 ## 目标
@@ -15,7 +15,7 @@
 
     - builtin（缺省值）
 
-        表明使用 kubean 内建 ansible playbook 或在 manifest 内联的 shell 脚本
+        表明使用 kubean 内建 Ansible playbook 或清单中定义的 shell 脚本
 
     - configmap
 

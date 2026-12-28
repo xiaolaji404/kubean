@@ -99,7 +99,7 @@ data:
 >* `all.children.kube_control_plane.hosts`: 集群中的控制平面节点组
 >* `all.children.etcd.hosts`: 集群中的 etcd 节点组，通常与控制平面节点保持一致
 
-!!! 新增控制平面节点主机参数的示例
+!!! example "新增控制平面节点主机参数的示例"
 
     === "新增节点前"
 
@@ -257,7 +257,7 @@ spec:
 ```
 </details>
 
-#### 3.应用 `scale/3.addControlPlane` 文件下所有的配置
+#### 3.应用 `scale/3.addControlPlane` 目录下的所有配置
 
 完成上述步骤并保存 HostsConfCM.yml 和 ClusterOperation.yml 文件后，执行如下命令：
 
@@ -347,12 +347,12 @@ $ kubectl -n kubean-system get pod | grep cluster-mini-dcp-ops
 
 **删除参数如下：**
 
-* `all.hosts` 下的 node3 节点接入参数。
-* `all.children.kube_control_plane.hosts` 内的主机名称 node3。
-* `all.children.kube_node.hosts` 内的主机名称 node3（如果该节点同时也是工作节点）。
-* `all.children.etcd.hosts` 内的主机名称 node3（如果该节点同时也是 etcd 节点）。
+* `all.hosts` 下的 node2、node3 节点接入参数。
+* `all.children.kube_control_plane.hosts` 内的主机名称 node2、node3。
+* `all.children.kube_node.hosts` 内的主机名称 node2、node3（如果该节点同时也是工作节点）。
+* `all.children.etcd.hosts` 内的主机名称 node2、node3（如果该节点同时也是 etcd 节点）。
 
-!!! 移除控制平面节点主机参数的示例
+!!! example "移除控制平面节点主机参数的示例"
 
     === "移除节点前"
 

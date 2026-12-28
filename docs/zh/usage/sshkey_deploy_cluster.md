@@ -41,14 +41,16 @@
     -rw-r--r--. 1 root root  408 Nov 10 03:47 /root/.ssh/id_rsa.pub     # 公钥
     ```
 
-2. 分发公钥到集群的各个节点：
+2. 将公钥分发到集群的各个节点（以下以 root 用户为例）：
 
     ```bash
     # 比如指定将公钥分发至 `192.168.10.11` `192.168.10.12` 两个节点
     $ declare -a IPS=(192.168.10.11 192.168.10.12)
 
-    # 遍历节点 IP 分发公钥(/root/.ssh/id_rsa.pub)，假设用户名为: root, 密码为: kubean
-    $ for ip in ${IPS[@]}; do sshpass -p "kubean" ssh-copy-id -i /root/.ssh/id_rsa.pub -o StrictHostKeyChecking=no root@$ip; done
+    # 逐个分发公钥；按提示确认主机指纹并输入登录密码
+    for ip in "${IPS[@]}"; do
+      ssh-copy-id -i "$HOME/.ssh/id_rsa.pub" "root@$ip"
+    done
     ```
 
 ## 使用私钥制作 Secret
@@ -56,11 +58,10 @@
 通过 kubectl 命令生成私钥的 Secret：
 
 ```bash
-$ kubectl -n kubean-system \                            # 指定命名空间 kubean-system
-    create secret generic sample-ssh-auth \             # 指定 secret 名称为 sample-ssh-auth
-    --type='kubernetes.io/ssh-auth' \                   # 指定 secret 类型为 kubernetes.io/ssh-auth
-    --from-file=ssh-privatekey=/root/.ssh/id_rsa \      # 指定 ssh 私钥文件路径
-    --dry-run=client -o yaml > SSHAuthSec.yml           # 指定 secret yaml 文件生成路径
+kubectl -n kubean-system create secret generic sample-ssh-auth \
+  --type='kubernetes.io/ssh-auth' \
+  --from-file=ssh-privatekey=/root/.ssh/id_rsa \
+  --dry-run=client -o yaml > SSHAuthSec.yml
 ```
 
 生成的 `SSHAuthSec.yml` 内容大致如下所示：
@@ -97,12 +98,12 @@ data:
           ip: 192.168.10.11
           access_ip: 192.168.10.11
           ansible_host: 192.168.10.11
-          ansible_user: <USRENAME>
+          ansible_user: <USERNAME>
         worker:
           ip: 192.168.10.12
           access_ip: 192.168.10.12
           ansible_host: 192.168.10.12
-          ansible_user: <USRENAME>
+          ansible_user: <USERNAME>
       children:
         kube_control_plane:
           hosts:

@@ -98,6 +98,8 @@ data:
 
 ## 准备 Kubean 的自定义资源
 
+以下示例中的 `sshAuthRef` 仅用于 SSH 私钥认证。如果使用主机清单中的密码认证，请省略该字段。
+
 - Cluster 自定义资源内容示例
 
     ```yaml

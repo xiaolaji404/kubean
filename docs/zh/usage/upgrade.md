@@ -64,7 +64,8 @@ data:
 **重要参数：**
 >* `kube_version`: 指定需要升级的集群版本, 上述指定了要升级到 k8s v1.25.8 版本。
 
-!!! 升级集群版本参数的示例
+!!! example "升级集群版本参数的示例"
+
     === "升级版本前"
 
         ```yaml
@@ -114,7 +115,7 @@ data:
 
 更多升级操作参数的详细说明，请参考 kubespray 文档：[通过Kubespray 更新 kubernetes](https://github.com/kubernetes-sigs/kubespray/blob/master/docs/upgrades.md)。
 
-#### 3.应用 `upgrade` 文件下所有的配置
+#### 3.应用 `upgrade` 目录下的所有配置
 
 完成上述步骤并保存 ClusterOperation.yml 和 VarsConfCM.yml 文件后，执行如下命令：
 

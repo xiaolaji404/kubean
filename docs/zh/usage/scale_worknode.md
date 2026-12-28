@@ -89,7 +89,7 @@ data:
 >* `all.children.kube_node.hosts`: 集群中的工作节点组
 
 
-!!! 新增工作节点主机参数的示例
+!!! example "新增工作节点主机参数的示例"
 
     === "新增节点前"
 
@@ -218,7 +218,7 @@ spec:
 ```
 </details>
 
-#### 3.应用 `scale/1.addWorkNode` 文件下所有的配置
+#### 3.应用 `scale/1.addWorkNode` 目录下的所有配置
 
 完成上述步骤并保存 HostsConfCM.yml 和 ClusterOperation.yml 文件后，执行如下命令：
 
@@ -300,7 +300,7 @@ $ kubectl -n kubean-system get pod | grep cluster-mini-dwn-ops
 * `all.children.kube_node.hosts` 内的主机名称 node2 。
 
 
-!!! 移除工作节点主机参数的示例
+!!! example "移除工作节点主机参数的示例"
 
     === "移除节点前"
 

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  Kubean 是一款准生产的集群生命周期管理工具，基于 <a href="https://github.com/kubernetes-sigs/kubespray">kubespray</a> 与其他集群 LCM 引擎。
+  Kubean 是一款可用于生产环境的集群生命周期管理工具链，基于 <a href="https://github.com/kubernetes-sigs/kubespray">kubespray</a> 与其他集群 LCM 引擎。
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 <p align="center">
 <img src="https://github.com/cncf/artwork/blob/main/other/illustrations/ashley-mcnamara/transparent/cncf-cloud-gophers-transparent.png" width="500" /><br/>
-Kubean 是一个<a href="https://cncf.io/">云原生计算基金会(CNCF)全景图项目</a>.
+Kubean 是一个<a href="https://cncf.io/">云原生计算基金会（CNCF）沙箱项目</a>.
 </p>
 
 ## :anchor: 功能超赞
@@ -43,6 +43,10 @@ Kubean 是一个<a href="https://cncf.io/">云原生计算基金会(CNCF)全景�
 ### Killercoda
 
 我们在 [killercoda](https://killercoda.com)（一个在线交互式技术学习平台）上创建了一个[项目](https://killercoda.com/kubean)，可以在上面进行试玩。
+
+### 使用 KubeStellar Console 引导安装
+
+[KubeStellar Console](https://console.kubestellar.io) 提供 [Kubean 引导安装任务](https://console.kubestellar.io/missions/install-kubean)，包含分步说明、部署前检查、验证、故障排查提示和回滚支持。
 
 ### 本地安装
 
@@ -110,7 +114,7 @@ Kubean 是一个<a href="https://cncf.io/">云原生计算基金会(CNCF)全景�
 
 ## :book: 开发路线图
 
-有关功能特性，请参阅 [roadmap](docs/en/develop/roadmap.md)。
+有关功能特性，请参阅 [开发路线图](docs/zh/develop/roadmap.md)。
 
 ## :book: 参考文档
 
